@@ -135,9 +135,10 @@ html:not(.js) .led span { transform: none; }
 .js .hero__title .line > span { opacity: 0; transform: translateY(18px); transition: opacity var(--t) var(--ease) var(--d, 0s), transform var(--t) var(--ease) var(--d, 0s); }
 .is-ready .hero__title .line > span { opacity: 1; transform: none; }
 /* paljenje: slova se postepeno zagreju s leva na desno, reč po reč; gašenje je brže i istovremeno */
-.hero__title .lit .w { color: var(--dim); transition: color .35s var(--ease); }
-.hero.is-lit .hero__title .lit .w { color: var(--accent); transition: color .8s var(--ease) calc(var(--w) * .12s); }
-html:not(.js) .hero__title .lit .w { color: var(--accent); }
+.hero__title .lit .w { white-space: nowrap; }
+.hero__title .lit .c { color: var(--dim); transition: color .4s ease-in-out; }
+.hero.is-lit .hero__title .lit .c { color: var(--accent); transition: color 1.1s ease-in-out calc(var(--i) * .035s); }
+html:not(.js) .hero__title .lit .c { color: var(--accent); }
 .hero__lead { margin-top: var(--s4); font-size: 19px; color: var(--muted); max-width: 44ch; }
 .hero__actions { margin-top: var(--s4); display: flex; gap: var(--s3); flex-wrap: wrap; align-items: center; }
 .hero__tel { display: grid; font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
@@ -450,3 +451,5 @@ html:not(.js) .diag__panel + .diag__panel { margin-top: var(--s5); padding-top: 
 }
 
 @keyframes svcIn { from { opacity: 0; transform: translateY(6px); } }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
